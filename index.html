@@ -1,0 +1,1760 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Beha | ACCA — FBT/F1 (AB) CBE-2 Mock Exam</title>
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          colors: {
+            beha: {
+              50: '#f5f3ff',
+              100: '#ede9fe',
+              200: '#ddd6fe',
+              300: '#c4b5fd',
+              400: '#a78bfa',
+              500: '#8b5cf6',
+              600: '#7c3aed',
+              700: '#6d28d9',
+              800: '#5b21b6',
+              900: '#4c1d95'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { font-family: 'Inter', system-ui, sans-serif; background-color: #f3f4f6; }
+    .cbe-scroll::-webkit-scrollbar { width: 8px; height: 8px; }
+    .cbe-scroll::-webkit-scrollbar-track { background: #f1f5f9; }
+    .cbe-scroll::-webkit-scrollbar-thumb { background: #c4b5fd; border-radius: 4px; }
+    .cbe-scroll::-webkit-scrollbar-thumb:hover { background: #7c3aed; }
+    @keyframes pulse-warn { 0%, 100% { opacity: 1; } 50% { opacity: 0.65; } }
+    .timer-warn { animation: pulse-warn 1.2s ease-in-out infinite; }
+    .radio-cell input:checked + span { background-color: #6d28d9; border-color: #6d28d9; }
+    .calc-btn { transition: all 0.1s ease; }
+    .calc-btn:active { transform: scale(0.95); }
+  </style>
+</head>
+<body class="text-slate-900 antialiased min-h-screen flex flex-col selection:bg-beha-200 selection:text-beha-900">
+
+  <!-- ==================== TOP HEADER BAR (VISIBLE DURING EXAM / REVIEW / RESULTS) ==================== -->
+  <header id="exam-header" class="hidden sticky top-0 z-40 bg-white border-b border-slate-200 shadow-sm">
+    <div class="max-w-[1440px] mx-auto px-3 sm:px-5 h-16 flex items-center justify-between gap-2">
+      <!-- Left: Beha | ACCA Logo + Section Indicator -->
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="flex items-center gap-2 shrink-0">
+          <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-beha-700 via-beha-600 to-purple-500 flex items-center justify-center shadow-sm text-white font-extrabold text-sm tracking-tight">
+            B
+          </div>
+          <div class="hidden sm:flex flex-col leading-tight">
+            <span class="font-extrabold text-sm tracking-tight text-slate-900 flex items-center gap-1">
+              <span class="text-beha-700">Beha</span>
+              <span class="text-slate-300">|</span>
+              <span class="text-slate-800">ACCA</span>
+            </span>
+            <span class="text-[10px] font-medium text-slate-500 uppercase tracking-wider">Ruz • FBT/F1 CBE-2</span>
+          </div>
+        </div>
+
+        <div class="h-7 w-px bg-slate-200 hidden md:block"></div>
+
+        <div class="min-w-0">
+          <div id="header-section-badge" class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-beha-100 text-beha-800">
+            Section A
+          </div>
+          <div id="header-question-indicator" class="text-xs sm:text-sm font-semibold text-slate-700 truncate">
+            Question 1 of 46
+          </div>
+        </div>
+      </div>
+
+      <!-- Center: Countdown Timer -->
+      <div id="timer-container" class="flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3.5 py-1.5 rounded-xl bg-slate-50 border border-slate-200">
+        <svg class="w-4 h-4 text-beha-700 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="10"/><path stroke-linecap="round" d="M12 6v6l4 2"/>
+        </svg>
+        <span id="timer-display" class="font-mono font-bold text-sm sm:text-base text-slate-800 tabular-nums">120:00</span>
+        <button id="pause-btn" onclick="togglePause()" title="Pause / Resume Timer" class="ml-1 p-1 rounded-md hover:bg-beha-100 text-slate-600 hover:text-beha-700 transition">
+          <svg id="pause-icon" class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M6 4h4v16H6zm8 0h4v16h-4z"/></svg>
+        </button>
+      </div>
+
+      <!-- Right: CBE Tools -->
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <button onclick="toggleCalculator()" class="inline-flex items-center gap-1.5 px-2.5 py-2 rounded-lg text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-beha-50 hover:text-beha-700 border border-slate-200 transition" title="Calculator">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01M16 18h.01"/>
+          </svg>
+          <span class="hidden lg:inline">Calculator</span>
+        </button>
+
+        <button onclick="toggleScratchpad()" class="inline-flex items-center gap-1.5 px-2.5 py-2 rounded-lg text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-beha-50 hover:text-beha-700 border border-slate-200 transition" title="Scratchpad">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
+          </svg>
+          <span class="hidden lg:inline">Notes</span>
+        </button>
+
+        <button id="flag-btn" onclick="toggleFlag()" class="inline-flex items-center gap-1.5 px-2.5 py-2 rounded-lg text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-amber-50 hover:text-amber-700 border border-slate-200 transition" title="Flag for Review">
+          <svg id="flag-icon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 21v-4m0 0V5a2 2 0 012-2h6.5l1 1H21l-3 6 3 6h-8.5l-1-1H5a2 2 0 00-2 2zm9-13.5V9"/>
+          </svg>
+          <span class="hidden md:inline" id="flag-label">Flag</span>
+        </button>
+      </div>
+    </div>
+    <!-- Progress bar -->
+    <div class="w-full h-1 bg-slate-100">
+      <div id="progress-bar" class="h-1 bg-gradient-to-r from-beha-700 to-purple-500 transition-all duration-300" style="width: 2%"></div>
+    </div>
+  </header>
+
+  <!-- ==================== 1. START SCREEN ==================== -->
+  <main id="screen-start" class="flex-1 flex items-center justify-center p-4 sm:p-6 bg-gradient-to-br from-slate-50 via-beha-50/50 to-slate-100">
+    <div class="w-full max-w-3xl bg-white rounded-2xl shadow-xl border border-slate-200/80 overflow-hidden">
+      <!-- Top Purple Hero Banner -->
+      <div class="bg-gradient-to-r from-beha-900 via-beha-700 to-purple-600 p-6 sm:p-8 text-white">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div class="flex items-center gap-3.5">
+            <!-- Beha | ACCA Purple/White Emblem -->
+            <div class="w-14 h-14 rounded-2xl bg-white/15 backdrop-blur border border-white/25 flex items-center justify-center shadow-inner">
+              <svg class="w-9 h-9 text-white" viewBox="0 0 48 48" fill="none">
+                <rect x="4" y="4" width="40" height="40" rx="10" fill="white" fill-opacity="0.18"/>
+                <path d="M14 14h10.5c4 0 6.5 2 6.5 5.2 0 2.1-1.1 3.7-2.9 4.4 2.4.7 3.9 2.5 3.9 5.1 0 3.7-2.8 5.8-7.4 5.8H14V14zm6 8h3.8c1.6 0 2.5-.8 2.5-2.1s-.9-2.1-2.5-2.1H20V22zm0 8.7h4.3c1.9 0 3-.9 3-2.4s-1.1-2.4-3-2.4H20v4.8z" fill="white"/>
+                <circle cx="35" cy="14" r="3" fill="#ddd6fe"/>
+              </svg>
+            </div>
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="text-2xl sm:text-3xl font-extrabold tracking-tight">Beha</span>
+                <span class="text-white/40 font-light text-2xl">|</span>
+                <span class="text-2xl sm:text-3xl font-bold tracking-tight text-beha-100">ACCA</span>
+              </div>
+              <p class="text-xs sm:text-sm font-medium text-beha-100/90 mt-0.5 tracking-wide">
+                Ruz Edition • CBE-2 Mock Exam Platform
+              </p>
+            </div>
+          </div>
+          <div class="px-3 py-1.5 rounded-full bg-white/15 border border-white/25 text-xs font-semibold tracking-wide uppercase">
+            Sep 19 – Aug 20 Format
+          </div>
+        </div>
+
+        <h1 class="mt-6 text-xl sm:text-2xl font-bold tracking-tight">
+          Accountant in Business (AB) / FBT (F1) — Test 2
+        </h1>
+        <p class="mt-1.5 text-sm text-beha-100/90">
+          Authentic Computer-Based Exam simulation with objective test questions, multi-task scenarios, live countdown, calculator, scratchpad, and instant diagnostic explanations.
+        </p>
+      </div>
+
+      <!-- Exam Structure Grid -->
+      <div class="p-6 sm:p-8 space-y-6">
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div class="p-3.5 rounded-xl bg-beha-50 border border-beha-100 text-center">
+            <div class="text-xs font-semibold text-beha-700 uppercase tracking-wide">Time Allowed</div>
+            <div class="text-xl font-extrabold text-slate-900 mt-1">2 Hours</div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-center">
+            <div class="text-xs font-semibold text-slate-500 uppercase tracking-wide">Total Marks</div>
+            <div class="text-xl font-extrabold text-slate-900 mt-1">100</div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-center">
+            <div class="text-xs font-semibold text-emerald-700 uppercase tracking-wide">Pass Mark</div>
+            <div class="text-xl font-extrabold text-emerald-800 mt-1">50%</div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-center">
+            <div class="text-xs font-semibold text-slate-500 uppercase tracking-wide">Questions</div>
+            <div class="text-xl font-extrabold text-slate-900 mt-1">52 Total</div>
+          </div>
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div class="p-4 rounded-xl border border-slate-200 bg-white">
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-slate-900">Section A</span>
+              <span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-beha-100 text-beha-800">76 Marks</span>
+            </div>
+            <p class="text-sm text-slate-600 mt-1.5">
+              46 compulsory Objective Test questions (30 × 2-mark & 16 × 1-mark), including single-choice, multi-select, and True/False matrices.
+            </p>
+          </div>
+          <div class="p-4 rounded-xl border border-slate-200 bg-white">
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-slate-900">Section B</span>
+              <span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-beha-100 text-beha-800">24 Marks</span>
+            </div>
+            <p class="text-sm text-slate-600 mt-1.5">
+              6 compulsory Multi-Task Questions (4 marks each) covering Economics diagrams, Corporate Governance, Finance roles, Motivation, Management hierarchy, and Ethics.
+            </p>
+          </div>
+        </div>
+
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm text-slate-600 space-y-1.5">
+          <div class="font-semibold text-slate-800">Exam Instructions:</div>
+          <ul class="list-disc pl-5 space-y-1">
+            <li>All questions in both Section A and Section B are compulsory.</li>
+            <li>You may move freely between questions, use the <strong>Flag</strong> button to mark items for review, and open the <strong>Navigator</strong> grid at any time.</li>
+            <li>A built-in <strong>Calculator</strong> and <strong>Notes Scratchpad</strong> are available in the top header bar.</li>
+            <li>The exam automatically submits when the 120:00 timer reaches 00:00.</li>
+          </ul>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2">
+          <div class="text-xs text-slate-500">
+            Crafted for <span class="font-semibold text-beha-700">Beha (Ruz)</span> • ACCA FBT/F1 Practice
+          </div>
+          <button onclick="startExam()" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-xl bg-gradient-to-r from-beha-700 to-beha-600 hover:from-beha-800 hover:to-beha-700 text-white font-bold text-base shadow-lg shadow-beha-600/25 transition transform active:scale-[0.99]">
+            Start Exam
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ==================== 2. EXAM WORKSPACE ==================== -->
+  <main id="screen-exam" class="hidden flex-1 flex flex-col max-w-[1440px] w-full mx-auto p-3 sm:p-5 pb-24">
+    <div id="question-container" class="flex-1 bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-7 cbe-scroll">
+      <!-- Populated dynamically by JS -->
+    </div>
+  </main>
+
+  <!-- ==================== 3. PRE-SUBMIT REVIEW SCREEN ==================== -->
+  <main id="screen-review" class="hidden flex-1 max-w-5xl w-full mx-auto p-4 sm:p-6 pb-24">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-8 space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 pb-4">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-bold text-slate-900">Item Review Before Submission</h2>
+          <p class="text-sm text-slate-500 mt-1">Click any question below to return and change your answer before finishing.</p>
+        </div>
+        <button onclick="returnToExam()" class="px-4 py-2 rounded-lg text-sm font-semibold border border-slate-300 text-slate-700 hover:bg-slate-50 transition">
+          ← Return to Exam
+        </button>
+      </div>
+
+      <!-- Summary Counters -->
+      <div class="grid grid-cols-3 gap-3 sm:gap-4">
+        <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200">
+          <div class="text-xs font-semibold text-emerald-700 uppercase">Answered</div>
+          <div id="rev-answered-count" class="text-2xl font-extrabold text-emerald-800 mt-1">0</div>
+        </div>
+        <div class="p-4 rounded-xl bg-slate-100 border border-slate-200">
+          <div class="text-xs font-semibold text-slate-600 uppercase">Unanswered</div>
+          <div id="rev-unanswered-count" class="text-2xl font-extrabold text-slate-800 mt-1">0</div>
+        </div>
+        <div class="p-4 rounded-xl bg-amber-50 border border-amber-200">
+          <div class="text-xs font-semibold text-amber-700 uppercase">Flagged</div>
+          <div id="rev-flagged-count" class="text-2xl font-extrabold text-amber-800 mt-1">0</div>
+        </div>
+      </div>
+
+      <!-- Section A Review Grid -->
+      <div>
+        <h3 class="text-sm font-bold text-slate-800 uppercase tracking-wider mb-3">Section A (46 Questions — 76 Marks)</h3>
+        <div id="review-grid-a" class="grid grid-cols-6 sm:grid-cols-10 md:grid-cols-12 gap-2"></div>
+      </div>
+
+      <!-- Section B Review Grid -->
+      <div>
+        <h3 class="text-sm font-bold text-slate-800 uppercase tracking-wider mb-3">Section B (6 Multi-Task Questions — 24 Marks)</h3>
+        <div id="review-grid-b" class="grid grid-cols-3 sm:grid-cols-6 gap-2"></div>
+      </div>
+
+      <div class="pt-4 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-end gap-3">
+        <button onclick="openSubmitModal()" class="w-full sm:w-auto px-8 py-3 rounded-xl bg-gradient-to-r from-beha-700 to-beha-600 hover:from-beha-800 hover:to-beha-700 text-white font-bold shadow-lg shadow-beha-600/20 transition">
+          Submit & Finish Exam
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <!-- ==================== 4. RESULTS & EXPLANATION SCREEN ==================== -->
+  <main id="screen-results" class="hidden flex-1 max-w-5xl w-full mx-auto p-4 sm:p-6 pb-16 space-y-6">
+    <!-- Score Hero Card -->
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+      <div class="bg-gradient-to-r from-beha-900 via-beha-700 to-purple-600 p-6 sm:p-8 text-white flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div>
+          <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-beha-200">
+            <span>Beha | ACCA</span>
+            <span>•</span>
+            <span>FBT/F1 CBE-2 Official Result</span>
+          </div>
+          <h2 id="res-verdict-title" class="text-2xl sm:text-3xl font-extrabold mt-2">Exam Complete</h2>
+          <p id="res-time-used" class="text-sm text-beha-100 mt-1">Time taken: --:--</p>
+        </div>
+        <div class="flex items-center gap-4">
+          <div class="text-right">
+            <div class="text-xs font-semibold uppercase text-beha-200">Total Score</div>
+            <div id="res-score-big" class="text-4xl sm:text-5xl font-extrabold tabular-nums">0%</div>
+            <div id="res-marks-sub" class="text-sm font-medium text-beha-100">0 / 100 marks</div>
+          </div>
+          <div id="res-badge" class="px-4 py-2 rounded-xl font-extrabold text-sm uppercase tracking-wider shadow">
+            PASS
+          </div>
+        </div>
+      </div>
+
+      <div class="p-5 sm:p-6 grid sm:grid-cols-2 gap-4 bg-slate-50/70">
+        <div class="p-4 rounded-xl bg-white border border-slate-200 flex items-center justify-between">
+          <div>
+            <div class="text-xs font-semibold text-slate-500 uppercase">Section A (Objective Tests)</div>
+            <div id="res-sec-a" class="text-xl font-extrabold text-slate-900 mt-0.5">0 / 76 marks</div>
+          </div>
+          <div id="res-sec-a-pct" class="text-sm font-bold text-beha-700 bg-beha-50 px-2.5 py-1 rounded-lg">0%</div>
+        </div>
+        <div class="p-4 rounded-xl bg-white border border-slate-200 flex items-center justify-between">
+          <div>
+            <div class="text-xs font-semibold text-slate-500 uppercase">Section B (Multi-Task Qs)</div>
+            <div id="res-sec-b" class="text-xl font-extrabold text-slate-900 mt-0.5">0 / 24 marks</div>
+          </div>
+          <div id="res-sec-b-pct" class="text-sm font-bold text-beha-700 bg-beha-50 px-2.5 py-1 rounded-lg">0%</div>
+        </div>
+      </div>
+
+      <div class="px-5 sm:px-6 py-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2">
+          <button id="filter-all-btn" onclick="setReviewFilter('all')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-beha-700 text-white transition">All Questions (52)</button>
+          <button id="filter-wrong-btn" onclick="setReviewFilter('incorrect')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Incorrect / Partial Only</button>
+        </div>
+        <button onclick="retakeExam()" class="px-4 py-2 rounded-lg text-xs font-bold border border-beha-300 text-beha-700 hover:bg-beha-50 transition">
+          ↻ Retake Full Exam
+        </button>
+      </div>
+    </div>
+
+    <!-- Detailed Question-by-Question Review List -->
+    <div id="results-list" class="space-y-4"></div>
+  </main>
+
+  <!-- ==================== BOTTOM NAVIGATION BAR ==================== -->
+  <footer id="exam-footer" class="hidden fixed bottom-0 inset-x-0 z-30 bg-white border-t border-slate-200 shadow-[0_-4px_12px_rgba(15,23,42,0.06)]">
+    <div class="max-w-[1440px] mx-auto px-3 sm:px-5 h-16 flex items-center justify-between gap-2">
+      <button id="prev-btn" onclick="prevQuestion()" class="inline-flex items-center gap-1.5 px-3.5 sm:px-5 py-2.5 rounded-xl text-sm font-semibold border border-slate-300 text-slate-700 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed transition">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+        Previous
+      </button>
+
+      <div class="flex items-center gap-2">
+        <button onclick="toggleNavigatorModal()" class="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-beha-50 text-beha-800 border border-beha-200 hover:bg-beha-100 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h4v4H4V6zm6 0h4v4h-4V6zm6 0h4v4h-4V6zM4 14h4v4H4v-4zm6 0h4v4h-4v-4zm6 0h4v4h-4v-4z"/></svg>
+          Navigator
+        </button>
+        <button onclick="openReviewScreen()" class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-slate-800 text-white hover:bg-slate-900 transition">
+          End Exam / Review
+        </button>
+      </div>
+
+      <button id="next-btn" onclick="nextQuestion()" class="inline-flex items-center gap-1.5 px-4 sm:px-6 py-2.5 rounded-xl text-sm font-bold bg-beha-700 text-white hover:bg-beha-800 transition">
+        <span id="next-btn-label">Next</span>
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+      </button>
+    </div>
+  </footer>
+
+  <!-- ==================== QUESTION NAVIGATOR MODAL ==================== -->
+  <div id="navigator-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="w-full max-w-3xl bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden max-h-[85vh] flex flex-col">
+      <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between">
+        <div>
+          <h3 class="font-bold text-slate-900">Question Navigator</h3>
+          <div class="flex flex-wrap items-center gap-3 text-[11px] text-slate-500 mt-1">
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-beha-700"></span> Current</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-500"></span> Answered</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-amber-400"></span> Flagged</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-slate-200"></span> Unanswered</span>
+          </div>
+        </div>
+        <button onclick="toggleNavigatorModal()" class="p-2 rounded-lg hover:bg-slate-100 text-slate-500">✕</button>
+      </div>
+      <div class="p-5 overflow-y-auto cbe-scroll space-y-5">
+        <div>
+          <div class="text-xs font-bold text-slate-600 uppercase tracking-wider mb-2.5">Section A (1–46)</div>
+          <div id="nav-grid-a" class="grid grid-cols-6 sm:grid-cols-10 gap-2"></div>
+        </div>
+        <div>
+          <div class="text-xs font-bold text-slate-600 uppercase tracking-wider mb-2.5">Section B (MTQ 1–6)</div>
+          <div id="nav-grid-b" class="grid grid-cols-3 sm:grid-cols-6 gap-2"></div>
+        </div>
+      </div>
+      <div class="px-5 py-3 bg-slate-50 border-t border-slate-200 flex justify-end gap-2">
+        <button onclick="toggleNavigatorModal(); openReviewScreen();" class="px-4 py-2 rounded-lg text-xs font-bold bg-slate-800 text-white hover:bg-slate-900">End Exam / Review</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== CALCULATOR MODAL ==================== -->
+  <div id="calculator-modal" class="hidden fixed top-20 right-4 sm:right-8 z-50 w-72 bg-slate-900 rounded-2xl shadow-2xl border border-slate-700 overflow-hidden text-white">
+    <div class="px-4 py-2.5 bg-slate-800 flex items-center justify-between border-b border-slate-700">
+      <span class="text-xs font-bold tracking-wide text-beha-300">ACCA CBE Calculator</span>
+      <button onclick="toggleCalculator()" class="text-slate-400 hover:text-white text-sm font-bold">✕</button>
+    </div>
+    <div class="p-3 bg-slate-950 text-right font-mono">
+      <div id="calc-history" class="text-[11px] text-slate-400 h-4 truncate"></div>
+      <div id="calc-display" class="text-2xl font-bold tracking-wider truncate">0</div>
+    </div>
+    <div class="p-3 grid grid-cols-4 gap-2 text-sm font-semibold">
+      <button onclick="calcClear()" class="calc-btn col-span-2 py-2.5 rounded-lg bg-rose-600/80 hover:bg-rose-600">AC</button>
+      <button onclick="calcBackspace()" class="calc-btn py-2.5 rounded-lg bg-slate-700 hover:bg-slate-600">⌫</button>
+      <button onclick="calcOp('/')" class="calc-btn py-2.5 rounded-lg bg-beha-600 hover:bg-beha-500">÷</button>
+      <button onclick="calcNum('7')" class="calc-btn py-2.5 rounded-lg bg-slate-800 hover:bg-slate-700">7</button>
+      <button onclick="calcNum('8')" class="calc-btn py-2.5 rounded-lg bg-slate-800 hover:bg-slate-700">8</button>
+      <button onclick="calcNum('9')" class="calc-btn py-2.5 rounded-lg bg-slate-800 hover:bg-slate-700">9</button>
+      <button onclick="calcOp('*')" class="calc-btn py-2.5 rounded-lg bg-beha-600 hover:bg-beha-500">×</button>
+      <button onclick="calcNum('4')" class="calc-btn py-2.5 rounded-lg bg-slate-800 hover:bg-slate-700">4</button>
+      <button onclick="calcNum('5')" class="calc-btn py-2.5 rounded-lg bg-slate-800 hover:bg-slate-700">5</button>
+      <button onclick="calcNum('6')" class="calc-btn py-2.5 rounded-lg bg-slate-800 hover:bg-slate-700">6</button>
+      <button onclick="calcOp('-')" class="calc-btn py-2.5 rounded-lg bg-beha-600 hover:bg-beha-500">−</button>
+      <button onclick="calcNum('1')" class="calc-btn py-2.5 rounded-lg bg-slate-800 hover:bg-slate-700">1</button>
+      <button onclick="calcNum('2')" class="calc-btn py-2.5 rounded-lg bg-slate-800 hover:bg-slate-700">2</button>
+      <button onclick="calcNum('3')" class="calc-btn py-2.5 rounded-lg bg-slate-800 hover:bg-slate-700">3</button>
+      <button onclick="calcOp('+')" class="calc-btn py-2.5 rounded-lg bg-beha-600 hover:bg-beha-500">+</button>
+      <button onclick="calcNum('0')" class="calc-btn col-span-2 py-2.5 rounded-lg bg-slate-800 hover:bg-slate-700">0</button>
+      <button onclick="calcNum('.')" class="calc-btn py-2.5 rounded-lg bg-slate-800 hover:bg-slate-700">.</button>
+      <button onclick="calcEquals()" class="calc-btn py-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-500">=</button>
+    </div>
+  </div>
+
+  <!-- ==================== SCRATCHPAD DRAWER ==================== -->
+  <div id="scratchpad-drawer" class="hidden fixed bottom-20 right-4 sm:right-8 z-50 w-80 sm:w-96 bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden flex flex-col">
+    <div class="px-4 py-2.5 bg-beha-700 text-white flex items-center justify-between">
+      <span class="text-xs font-bold tracking-wide">Scratchpad / Rough Work</span>
+      <button onclick="toggleScratchpad()" class="text-beha-200 hover:text-white text-sm font-bold">✕</button>
+    </div>
+    <textarea id="scratchpad-text" rows="7" placeholder="Type workings, calculations, or notes here..." class="w-full p-3 text-sm text-slate-800 focus:outline-none resize-none cbe-scroll"></textarea>
+    <div class="px-3 py-2 bg-slate-50 border-t border-slate-200 flex items-center justify-between text-[11px] text-slate-500">
+      <span>Saved during this session</span>
+      <button onclick="document.getElementById('scratchpad-text').value=''" class="text-rose-600 hover:underline font-semibold">Clear</button>
+    </div>
+  </div>
+
+  <!-- ==================== SUBMIT CONFIRM MODAL (NO alert/confirm) ==================== -->
+  <div id="submit-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="w-full max-w-md bg-white rounded-2xl shadow-2xl border border-slate-200 p-6 space-y-4">
+      <h3 class="text-lg font-bold text-slate-900">Submit Your Exam?</h3>
+      <p id="submit-modal-msg" class="text-sm text-slate-600">
+        Once submitted, your exam will be graded immediately and you will see full explanations for every question.
+      </p>
+      <div class="flex items-center justify-end gap-3 pt-2">
+        <button onclick="closeSubmitModal()" class="px-4 py-2 rounded-xl text-sm font-semibold border border-slate-300 text-slate-700 hover:bg-slate-50">Cancel</button>
+        <button onclick="submitExam()" class="px-5 py-2 rounded-xl text-sm font-bold bg-beha-700 text-white hover:bg-beha-800">Yes, Submit Now</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== APPLICATION SCRIPT ==================== -->
+  <script>
+    // =========================================================================
+    // INLINE SVG SUPPLY & DEMAND DIAGRAMS (SECTION B - Q1)
+    // =========================================================================
+    const DIAGRAM_SVGS = `
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 my-3">
+        <!-- Diagram A: Demand shifts RIGHT -->
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3">
+          <div class="text-xs font-bold text-beha-800 mb-1">Diagram A</div>
+          <svg viewBox="0 0 260 175" class="w-full h-auto bg-white rounded border border-slate-100">
+            <line x1="35" y1="15" x2="35" y2="145" stroke="#334155" stroke-width="2"/>
+            <line x1="35" y1="145" x2="245" y2="145" stroke="#334155" stroke-width="2"/>
+            <text x="10" y="25" font-size="11" font-weight="600" fill="#334155">Price</text>
+            <text x="195" y="164" font-size="11" font-weight="600" fill="#334155">Quantity</text>
+            <line x1="50" y1="125" x2="225" y2="40" stroke="#475569" stroke-width="2"/>
+            <text x="228" y="42" font-size="11" font-weight="700" fill="#475569">S</text>
+            <line x1="65" y1="30" x2="155" y2="132" stroke="#6d28d9" stroke-width="2"/>
+            <text x="148" y="140" font-size="11" font-weight="700" fill="#6d28d9">D1</text>
+            <line x1="120" y1="22" x2="215" y2="128" stroke="#6d28d9" stroke-width="2.2" stroke-dasharray="4,2"/>
+            <text x="210" y="138" font-size="11" font-weight="700" fill="#6d28d9">D2</text>
+            <defs><marker id="arrA" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#0f172a"/></marker></defs>
+            <line x1="90" y1="45" x2="120" y2="33" stroke="#0f172a" stroke-width="1.5" marker-end="url(#arrA)"/>
+            <line x1="115" y1="80" x2="148" y2="67" stroke="#0f172a" stroke-width="1.5" marker-end="url(#arrA)"/>
+            <line x1="145" y1="112" x2="178" y2="99" stroke="#0f172a" stroke-width="1.5" marker-end="url(#arrA)"/>
+          </svg>
+        </div>
+
+        <!-- Diagram B: Supply shifts RIGHT -->
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3">
+          <div class="text-xs font-bold text-beha-800 mb-1">Diagram B</div>
+          <svg viewBox="0 0 260 175" class="w-full h-auto bg-white rounded border border-slate-100">
+            <line x1="35" y1="15" x2="35" y2="145" stroke="#334155" stroke-width="2"/>
+            <line x1="35" y1="145" x2="245" y2="145" stroke="#334155" stroke-width="2"/>
+            <text x="10" y="25" font-size="11" font-weight="600" fill="#334155">Price</text>
+            <text x="195" y="164" font-size="11" font-weight="600" fill="#334155">Quantity</text>
+            <line x1="65" y1="28" x2="205" y2="132" stroke="#475569" stroke-width="2"/>
+            <text x="53" y="34" font-size="11" font-weight="700" fill="#475569">D</text>
+            <line x1="50" y1="125" x2="175" y2="35" stroke="#6d28d9" stroke-width="2"/>
+            <text x="178" y="35" font-size="11" font-weight="700" fill="#6d28d9">S1</text>
+            <line x1="110" y1="130" x2="232" y2="42" stroke="#6d28d9" stroke-width="2.2" stroke-dasharray="4,2"/>
+            <text x="233" y="42" font-size="11" font-weight="700" fill="#6d28d9">S2</text>
+            <defs><marker id="arrB" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#0f172a"/></marker></defs>
+            <line x1="135" y1="68" x2="182" y2="68" stroke="#0f172a" stroke-width="1.5" marker-end="url(#arrB)"/>
+            <line x1="100" y1="98" x2="147" y2="98" stroke="#0f172a" stroke-width="1.5" marker-end="url(#arrB)"/>
+          </svg>
+        </div>
+
+        <!-- Diagram C: Demand shifts LEFT -->
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3">
+          <div class="text-xs font-bold text-beha-800 mb-1">Diagram C</div>
+          <svg viewBox="0 0 260 175" class="w-full h-auto bg-white rounded border border-slate-100">
+            <line x1="35" y1="15" x2="35" y2="145" stroke="#334155" stroke-width="2"/>
+            <line x1="35" y1="145" x2="245" y2="145" stroke="#334155" stroke-width="2"/>
+            <text x="10" y="25" font-size="11" font-weight="600" fill="#334155">Price</text>
+            <text x="195" y="164" font-size="11" font-weight="600" fill="#334155">Quantity</text>
+            <line x1="50" y1="128" x2="225" y2="42" stroke="#475569" stroke-width="2"/>
+            <text x="228" y="42" font-size="11" font-weight="700" fill="#475569">S</text>
+            <line x1="120" y1="22" x2="215" y2="128" stroke="#6d28d9" stroke-width="2"/>
+            <text x="105" y="26" font-size="11" font-weight="700" fill="#6d28d9">D1</text>
+            <line x1="65" y1="30" x2="155" y2="132" stroke="#6d28d9" stroke-width="2.2" stroke-dasharray="4,2"/>
+            <text x="50" y="34" font-size="11" font-weight="700" fill="#6d28d9">D2</text>
+            <defs><marker id="arrC" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#0f172a"/></marker></defs>
+            <line x1="128" y1="35" x2="96" y2="48" stroke="#0f172a" stroke-width="1.5" marker-end="url(#arrC)"/>
+            <line x1="158" y1="70" x2="126" y2="83" stroke="#0f172a" stroke-width="1.5" marker-end="url(#arrC)"/>
+            <line x1="186" y1="102" x2="154" y2="115" stroke="#0f172a" stroke-width="1.5" marker-end="url(#arrC)"/>
+          </svg>
+        </div>
+
+        <!-- Diagram D: Supply shifts LEFT -->
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3">
+          <div class="text-xs font-bold text-beha-800 mb-1">Diagram D</div>
+          <svg viewBox="0 0 260 175" class="w-full h-auto bg-white rounded border border-slate-100">
+            <line x1="35" y1="15" x2="35" y2="145" stroke="#334155" stroke-width="2"/>
+            <line x1="35" y1="145" x2="245" y2="145" stroke="#334155" stroke-width="2"/>
+            <text x="10" y="25" font-size="11" font-weight="600" fill="#334155">Price</text>
+            <text x="195" y="164" font-size="11" font-weight="600" fill="#334155">Quantity</text>
+            <line x1="65" y1="28" x2="215" y2="132" stroke="#475569" stroke-width="2"/>
+            <text x="218" y="136" font-size="11" font-weight="700" fill="#475569">D</text>
+            <line x1="115" y1="130" x2="232" y2="42" stroke="#6d28d9" stroke-width="2"/>
+            <text x="115" y="142" font-size="11" font-weight="700" fill="#6d28d9">S1</text>
+            <line x1="50" y1="125" x2="175" y2="35" stroke="#6d28d9" stroke-width="2.2" stroke-dasharray="4,2"/>
+            <text x="48" y="142" font-size="11" font-weight="700" fill="#6d28d9">S2</text>
+            <defs><marker id="arrD" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#0f172a"/></marker></defs>
+            <line x1="190" y1="62" x2="145" y2="62" stroke="#0f172a" stroke-width="1.5" marker-end="url(#arrD)"/>
+            <line x1="150" y1="100" x2="105" y2="100" stroke="#0f172a" stroke-width="1.5" marker-end="url(#arrD)"/>
+          </svg>
+        </div>
+      </div>
+    `;
+
+    // =========================================================================
+    // COMPLETE QUESTION BANK (52 ITEMS: 46 SEC A [76m] + 6 SEC B [24m] = 100m)
+    // =========================================================================
+    const QUESTIONS = [
+      // SECTION A (1–46)
+      {
+        id: 'A1', section: 'A', num: 1, marks: 2, type: 'single',
+        prompt: 'In the context of fraud detection and prevention, who may conduct a thorough review of systems and controls during a surprise visit?',
+        options: ['Senior management', 'External audit staff', 'Internal audit staff'],
+        correct: 2,
+        explanation: 'Internal audit staff carry out independent reviews of internal controls, including unannounced/surprise visits, to deter and detect fraud.'
+      },
+      {
+        id: 'A2', section: 'A', num: 2, marks: 2, type: 'matrix',
+        prompt: 'Country X has no legislation on diversity in employment but enforces highly effective equal pay laws. JKL Co has a recruitment and selection policy that explicitly commits the company to diversity in employment. PQR Co has no policy in this respect and is not committed to diversity in employment.<br><br>Are each of the following statements true or false?',
+        columns: ['True', 'False'],
+        rows: [
+          { text: 'Assuming that there is perfect knowledge of job opportunities and no barriers to movement of the workforce PQR Co will pay lower wages and salaries than JKL Co', correct: 1 },
+          { text: 'PQR Co is exposed to greater risk of skills shortages than JKL Co', correct: 0 }
+        ],
+        explanation: 'Because Country X strictly enforces equal pay laws, PQR Co cannot pay lower wages (False). However, lacking a diversity commitment shrinks PQR Co’s talent pool, increasing the risk of skills shortages (True).'
+      },
+      {
+        id: 'A3', section: 'A', num: 3, marks: 1, type: 'single',
+        prompt: 'The evaluation and testing of internal controls within an organisation is referred to as which of the following?',
+        options: ['Management audit', 'Systems audit', 'Operational audit', 'Transactions audit'],
+        correct: 1,
+        explanation: 'A systems audit specifically evaluates the design and operating effectiveness of internal control systems.'
+      },
+      {
+        id: 'A4', section: 'A', num: 4, marks: 2, type: 'single',
+        prompt: 'Olivia attended a job interview where she was asked if she planned to have children in the next five years.<br><br>What type of discrimination is being shown here?',
+        options: ['Direct discrimination', 'Indirect discrimination', 'Victimisation'],
+        correct: 0,
+        explanation: 'Asking a female candidate personal questions about childbearing treats her less favourably directly on the grounds of sex/gender.'
+      },
+      {
+        id: 'A5', section: 'A', num: 5, marks: 2, type: 'single',
+        prompt: 'Alex, Betty, Charles, Denise and Edwin are colleagues in the same team. Their team leader has sent an email to each of them attaching an agenda for a forthcoming meeting which the whole team is required to attend in order to review monthly performance.<br><br>This is an example of which type of communication pattern?',
+        options: ['Y', 'Circle', 'Chain', 'Wheel'],
+        correct: 3,
+        explanation: 'In a wheel pattern, all communications pass through a central hub (the team leader), who sends messages out to each member individually.'
+      },
+      {
+        id: 'A6', section: 'A', num: 6, marks: 2, type: 'single',
+        prompt: 'Linh runs a small consultancy firm which she established several years ago building on the contacts she made with her previous company. She has found that she delivers high quality results when the work is interesting to her and the environment is conducive to her working style. Linh encourages the six consultants that work in her firm to develop business in the same way offering a high level of discretion on work that is accepted and declined by them. She exerts little direct authority over her team provided it delivers an acceptable return to the company.<br><br>Linh\'s firm is an example of which of Charles Handy\'s cultural typologies?',
+        options: ['Role', 'Person', 'Power', 'Task'],
+        correct: 1,
+        explanation: 'A person (existential) culture exists primarily to serve the interests and working styles of the individuals within it, common in small consultancies or barristers\' chambers.'
+      },
+      {
+        id: 'A7', section: 'A', num: 7, marks: 1, type: 'single',
+        prompt: 'Which of the following can be considered as a distinguishing mark of the accountancy profession?',
+        options: [
+          "The accountant's responsibility to satisfy the needs of their individual employers",
+          'Its acceptance of its responsibility to act in the public interest',
+          'Its acceptance of its responsibility to uphold the law',
+          "The accountant's responsibility to satisfy the needs of their individual clients"
+        ],
+        correct: 1,
+        explanation: 'The IESBA Code of Ethics states that a distinguishing mark of the accountancy profession is its acceptance of the responsibility to act in the public interest.'
+      },
+      {
+        id: 'A8', section: 'A', num: 8, marks: 1, type: 'single',
+        prompt: 'Market research for product Alpha suggests that a 10% drop in price would lead to a 12% increase in quantity demanded.<br><br>Which of the following describes the demand for product Alpha?',
+        options: ['Price inelastic', 'Price elastic'],
+        correct: 1,
+        explanation: 'PED = 12% / 10% = 1.2. Since |PED| > 1, demand is price elastic.'
+      },
+      {
+        id: 'A9', section: 'A', num: 9, marks: 2, type: 'multi', selectCount: 2,
+        prompt: 'Charles has to manage his workload for the day.<br><br>In order to manage his time effectively what are the first <strong>TWO</strong> actions that Charles should take?',
+        options: [
+          'Complete the tasks that can be performed most easily and quickly',
+          'Deal with the least desirable or most complex task to ensure that it is out of the way',
+          'Prepare a list of all the tasks that have to be performed',
+          'Decide on the relative importance of each task and prioritise them'
+        ],
+        correct: [2, 3],
+        explanation: 'Effective time management always begins by listing all tasks to be done and then prioritising them by importance and urgency.'
+      },
+      {
+        id: 'A10', section: 'A', num: 10, marks: 2, type: 'single',
+        prompt: 'Which of the following cases of fraud will have the effect of reducing the profit figure shown in the financial accounts of a company?',
+        options: [
+          'Increasing the value of sales in order to facilitate money laundering',
+          'Increasing the depreciation of an asset in order that it may be purchased later from the company for less than it is worth',
+          'Reducing the value of purchases in order to steal goods from the warehouse',
+          'Reducing the allowance for receivables to improve the statement of financial position'
+        ],
+        correct: 1,
+        explanation: 'Depreciation is an expense in the Statement of Profit or Loss; increasing it directly reduces reported profit.'
+      },
+      {
+        id: 'A11', section: 'A', num: 11, marks: 2, type: 'single',
+        prompt: 'Efon is a trainer with a large insurance company. He is involved in a project that will enable trainees to obtain quotations for insurance policies by inputting data from clients and other variables into a program on their laptop computers. The program also has a learning and development facility through which trainees can progress through a series of modules, all of which include structured tasks that test their problem solving abilities.<br><br>The system that Efon is using in the training project is which of the following?',
+        options: ['A decision support system', 'A management information system', 'A data warehouse', 'An executive information system'],
+        correct: 0,
+        explanation: 'A Decision Support System (DSS) allows users to input variables and test scenarios interactively to aid decision-making and problem-solving.'
+      },
+      {
+        id: 'A12', section: 'A', num: 12, marks: 2, type: 'multi', selectCount: 2,
+        prompt: 'Which <strong>TWO</strong> of the following controls are aimed at the prevention of fraud rather than its detection or investigation?',
+        options: [
+          'Appropriate procedures for interviewing, recruitment and appraisal',
+          'Segregation of duties such as cheque signing and payment authorisation',
+          'Checking of work already performed by other staff'
+        ],
+        correct: [0, 1],
+        explanation: 'Proper recruitment/screening and segregation of duties stop fraud before it happens (preventative). Checking work already performed is a detective control.'
+      },
+      {
+        id: 'A13', section: 'A', num: 13, marks: 2, type: 'multi', selectCount: 2,
+        prompt: 'Which <strong>TWO</strong> of the following are most likely to raise ethical problems or concerns for a company?',
+        options: [
+          "A human rights group has recently exposed that one of the company's main suppliers is using child labour and is paying its staff very low wages",
+          'The health and safety inspector feels that the fire exits from its factory are very poorly identified and could make the factory unsafe in the event of a fire',
+          "Recent customer surveys have voted the company's product as the worst value for money among its competitors",
+          'It promotes diversity and equal opportunities amongst its workforce'
+        ],
+        correct: [0, 1],
+        explanation: 'Child labour in the supply chain and unsafe factory fire exits raise serious ethical and legal concerns.'
+      },
+      {
+        id: 'A14', section: 'A', num: 14, marks: 2, type: 'multi', selectCount: 2,
+        prompt: 'Which <strong>TWO</strong> of the following statements about Corporate Codes of Ethics are true?',
+        options: [
+          'They should identify the minimum acceptable standards of behaviour and conduct of employees',
+          'They only relate to the way staff deal with colleagues and other staff within an organisation',
+          'A company does not need them if it always complies with the relevant laws and regulations',
+          'They promote respect and integrity within an organisation'
+        ],
+        correct: [0, 3],
+        explanation: 'Corporate codes of ethics set minimum acceptable standards of conduct and promote respect and integrity. They cover external stakeholders too and go beyond strict legal compliance.'
+      },
+      {
+        id: 'A15', section: 'A', num: 15, marks: 1, type: 'single',
+        prompt: 'Which of the following writers argued that the manager of a business has one basic function, namely economic performance?',
+        options: ['Mayo', 'Drucker', 'Mintzberg'],
+        correct: 1,
+        explanation: 'Peter Drucker famously stated that the first and basic function of a business manager is economic performance.'
+      },
+      {
+        id: 'A16', section: 'A', num: 16, marks: 2, type: 'single',
+        prompt: 'Which of the following would be an internal source of big data for a retail organisation?',
+        options: [
+          'Published government data',
+          'Processed customer sales data',
+          'Sales growth data from an industry body',
+          'Customer social media interactions'
+        ],
+        correct: 1,
+        explanation: 'Processed customer sales data is generated internally by the organisation\'s own transaction systems.'
+      },
+      {
+        id: 'A17', section: 'A', num: 17, marks: 2, type: 'single',
+        prompt: 'BCD Co is a listed company. Its board of directors is reviewing the composition of the audit committee.<br><br>Which of the following statements is consistent with generally accepted best practice in relation to the composition of the audit committee?',
+        options: [
+          'The majority of members of the committee should have professional auditing experience',
+          'All members of the committee should have experience of financial management',
+          'The finance director should be the chairman of the committee',
+          'A minimum of one member of the committee should have expertise in financial management'
+        ],
+        correct: 3,
+        explanation: 'Best practice corporate governance requires the audit committee to consist of independent non-executive directors, with at least one member having recent and relevant financial experience.'
+      },
+      {
+        id: 'A18', section: 'A', num: 18, marks: 1, type: 'single',
+        prompt: 'Positive discrimination is the process of taking active steps to encourage people from disadvantaged groups to apply for jobs and training and to compete for vacancies.<br><br>Is the above statement true or false?',
+        options: ['False', 'True'],
+        correct: 0,
+        explanation: 'False. Encouraging disadvantaged groups to apply is known as positive action, not positive discrimination (which involves giving preference at selection and is generally unlawful).'
+      },
+      {
+        id: 'A19', section: 'A', num: 19, marks: 2, type: 'single',
+        prompt: 'An audit firm needs one of its two trainee accountants to attend an inventory count at the weekend but neither of them wants to do it both claiming they are busy. They are both aware that the other one does not want to attend the count, and this is creating tension between them. The audit manager, who believes that integration and collaboration are the best responses to handling conflict, has been asked to resolve the situation.<br><br>Which of the following is the manager\'s approach MOST likely to be?',
+        options: [
+          'To suggest that whichever trainee attends this count will be exempt from attending the next two with the other trainee having to attend them',
+          'To arbitrarily select one of the trainees to attend the inventory count',
+          'To ignore the issue believing it to be trivial, in the hope that the trainees will resolve the dispute amongst themselves',
+          'To explain that the firm has to have a representative at the count so the trainees must be prepared to modify their own wishes for the benefit of the firm'
+        ],
+        correct: 0,
+        explanation: 'Offering a fair trade-off (exempting the attending trainee from the next two counts) uses integration/collaboration to resolve the conflict constructively.'
+      },
+      {
+        id: 'A20', section: 'A', num: 20, marks: 2, type: 'multi', selectCount: 2,
+        prompt: 'A government has forecast the following future trends. Which <strong>TWO</strong> of these are social and demographic trends?',
+        options: [
+          'Increased demand for organic and environmentally friendly products',
+          'Rapid increases in household incomes',
+          'Increased revenues from personal taxation',
+          'Significant increases in single person households'
+        ],
+        correct: [0, 3],
+        explanation: 'Lifestyle shifts (organic/eco products) and household composition (single person households) are social/demographic trends. Income and tax revenues are economic factors.'
+      },
+      {
+        id: 'A21', section: 'A', num: 21, marks: 1, type: 'single',
+        prompt: 'According to Handy, which cultural stereotype is shaped by the interests and talents of individuals?',
+        options: ['Role culture', 'Existential culture', 'Task culture'],
+        correct: 1,
+        explanation: 'Existential (person) culture centres around the individuals and their personal interests and talents.'
+      },
+      {
+        id: 'A22', section: 'A', num: 22, marks: 1, type: 'single',
+        prompt: 'Which of the following brings together individuals with different competencies and specialisms?',
+        options: ['Virtual teams', 'Functional teams', 'Multi-disciplinary teams'],
+        correct: 2,
+        explanation: 'Multi-disciplinary teams combine members from different departments and specialist backgrounds.'
+      },
+      {
+        id: 'A23', section: 'A', num: 23, marks: 2, type: 'single',
+        prompt: 'The finance director of a company is concerned that the company will not have sufficient cash available at the end of the month to pay the staff\'s wages unless he arranges an overdraft with the bank.<br><br>Which of the following will be most useful to the finance director in working out whether he needs to arrange the overdraft?',
+        options: [
+          'The variance reports from the end of the previous month',
+          'The statement of financial position at the end of the previous month',
+          "The current month's cash flow forecast",
+          'The most recent statement of profit or loss'
+        ],
+        correct: 2,
+        explanation: 'A cash flow forecast projects future cash inflows and outflows to determine whether a short-term overdraft facility is needed.'
+      },
+      {
+        id: 'A24', section: 'A', num: 24, marks: 1, type: 'single',
+        prompt: 'Which of the following terms best describes the measureable outcomes to be achieved within a definite time limit as part of a personal development plan?',
+        options: ['Goals', 'Aims', 'Objectives', 'Results'],
+        correct: 2,
+        explanation: 'Objectives are SMART: specific, measurable, achievable, relevant, and time-bound.'
+      },
+      {
+        id: 'A25', section: 'A', num: 25, marks: 2, type: 'single',
+        prompt: 'An accountant has been approached by a company to provide it with advice. The company is not currently a client, but is in direct competition with one of the accountant\'s existing clients.<br><br>What should the accountant do in this instance?',
+        options: [
+          'Not accept the new engagement',
+          'Accept the new engagement provided they tell the potential new client about their existing client',
+          'Accept the new engagement provided they feel they have sufficient professional competence to do the work required',
+          'Accept the new engagement provided they first tell their existing client about the potential new engagement'
+        ],
+        correct: 0,
+        explanation: 'A direct conflict of interest arises between competing clients; without explicit consent and robust confidentiality safeguards agreed by both parties, the accountant should not accept the engagement.'
+      },
+      {
+        id: 'A26', section: 'A', num: 26, marks: 1, type: 'single',
+        prompt: 'Non-executive directors should have no business, financial or other connection with the company, apart from fees and shareholdings.<br><br>Is this statement true or false?',
+        options: ['False', 'True'],
+        correct: 1,
+        explanation: 'True. Independence requires that non-executive directors have no material business, financial, or personal relationship with the company beyond their fees and shareholdings.'
+      },
+      {
+        id: 'A27', section: 'A', num: 27, marks: 2, type: 'single',
+        prompt: 'Martin is the management accountant of a large company.<br><br>Which of Martin\'s duties is concerned with work relating to the management of the working capital cycle?',
+        options: [
+          'Reporting on the quality of alternative nominal ledger packages',
+          'Analysing variance reports from a standard cost reconciliation statement',
+          'Forecasting returns on surplus funds investments',
+          'Producing summary data in respect of trade receivables'
+        ],
+        correct: 3,
+        explanation: 'Trade receivables are a core component of working capital (alongside inventory, cash, and trade payables).'
+      },
+      {
+        id: 'A28', section: 'A', num: 28, marks: 1, type: 'single',
+        prompt: 'The meaning of a message can be lost at the coding and decoding stages.<br><br>What is the name given to this process?',
+        options: ['Feedback', 'Distortion', 'Noise'],
+        correct: 1,
+        explanation: 'Distortion occurs when the intended meaning of a message is altered or lost during encoding by the sender or decoding by the receiver.'
+      },
+      {
+        id: 'A29', section: 'A', num: 29, marks: 2, type: 'multi', selectCount: 2,
+        prompt: 'Which <strong>TWO</strong> of the following would cause a good\'s demand curve to shift to the right?',
+        options: [
+          'A fall in the price of complements',
+          'A rise in household income',
+          'An expected fall in the price of the goods',
+          'A decrease in the population'
+        ],
+        correct: [0, 1],
+        explanation: 'A fall in the price of complements and a rise in household income (for a normal good) both increase demand at every price, shifting the demand curve to the right.'
+      },
+      {
+        id: 'A30', section: 'A', num: 30, marks: 2, type: 'single',
+        prompt: 'Which of the following statements is correct in relation to the informal organisation?',
+        options: [
+          'Individuals may communicate horizontally more effectively through the informal organisation',
+          'Rumours do not circulate through the informal organisation',
+          'Communications through the informal organisation will always be slower than through formal communication channels',
+          'The informal organisation has only a negative effect on the organisation and its objectives'
+        ],
+        correct: 0,
+        explanation: 'The informal organisation (grapevine) often enables faster horizontal communication across departments than rigid formal channels.'
+      },
+      {
+        id: 'A31', section: 'A', num: 31, marks: 2, type: 'single',
+        prompt: 'Frida has attended a personal development programme on which she participated in an exercise based on the Blake and Mouton managerial grid. One conclusion of the exercise is that she demonstrates a \'5.5\' leadership style.<br><br>What does the outcome of the exercise demonstrate?',
+        options: [
+          'Frida is entirely focused on getting the job done and pays minimal attention to team maintenance needs',
+          'Frida optimises the effectiveness of her team by achieving the highest level of morale and task accomplishment',
+          'Frida is a team player and achieves a high level of harmony in the working group sometimes at the expense of achieving results',
+          'Frida balances the need to get the job done with the need to maintain the team'
+        ],
+        correct: 3,
+        explanation: 'A 5.5 style on the Blake and Mouton grid is "Middle-of-the-road" management, balancing concern for production with concern for people.'
+      },
+      {
+        id: 'A32', section: 'A', num: 32, marks: 2, type: 'multi', selectCount: 2,
+        prompt: 'Which <strong>TWO</strong> of the following are characteristics of a relativist approach to ethics?',
+        options: [
+          'What is right in one situation may not be right in another',
+          'Ethics are linked to cultural beliefs',
+          'There is a set of moral rules which are always right'
+        ],
+        correct: [0, 1],
+        explanation: 'Relativism holds that ethical standards depend on context, situation, and cultural beliefs rather than fixed universal rules.'
+      },
+      {
+        id: 'A33', section: 'A', num: 33, marks: 2, type: 'single',
+        prompt: 'Which of the following should take place first when implementing a performance appraisal system?',
+        options: [
+          'Deciding on a common approach to appraisal interviews',
+          'Setting the criteria for assessment',
+          'Agreeing on how performance and rewards will be linked',
+          'Training managers in effective interpersonal skills to be used in appraisal interviews'
+        ],
+        correct: 1,
+        explanation: 'The very first step in designing/implementing an appraisal system is establishing clear criteria against which performance will be assessed.'
+      },
+      {
+        id: 'A34', section: 'A', num: 34, marks: 2, type: 'single',
+        prompt: `The economic forecast produced by the government of Ruritania predicts that the total aggregate demand in the country will be $200 billion by the end of the current year. The Ministry of Finance has now received the following revised figures that will affect the original forecast:
+          <table class="w-full max-w-md my-3 text-xs sm:text-sm border border-slate-200 rounded-lg overflow-hidden">
+            <thead class="bg-beha-50 text-beha-900">
+              <tr><th class="text-left px-3 py-2 border-b border-slate-200">Activity</th><th class="text-right px-3 py-2 border-b border-slate-200">Change ($ bn)</th></tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 bg-white">
+              <tr><td class="px-3 py-1.5">Consumer spending</td><td class="px-3 py-1.5 text-right font-mono">-15</td></tr>
+              <tr><td class="px-3 py-1.5">Total government expenditure on capital projects</td><td class="px-3 py-1.5 text-right font-mono">+10</td></tr>
+              <tr><td class="px-3 py-1.5">Imports</td><td class="px-3 py-1.5 text-right font-mono">+7</td></tr>
+              <tr><td class="px-3 py-1.5">The purchases of industrial buildings, plant and machinery</td><td class="px-3 py-1.5 text-right font-mono">+8</td></tr>
+              <tr><td class="px-3 py-1.5">Total expenditure by local government</td><td class="px-3 py-1.5 text-right font-mono">+7</td></tr>
+              <tr><td class="px-3 py-1.5">Exports</td><td class="px-3 py-1.5 text-right font-mono">+4</td></tr>
+            </tbody>
+          </table>
+          Which of the following is the level of aggregate demand when adjusted for these figures?`,
+        options: ['$214 billion', '$251 billion', '$207 billion', '$210 billion'],
+        correct: 2,
+        explanation: 'AD = C + I + G + (X − M). Adjusted AD = 200 − 15 + 8 + (10 + 7) + (4 − 7) = $207 billion.'
+      },
+      {
+        id: 'A35', section: 'A', num: 35, marks: 1, type: 'single',
+        prompt: 'Charles, an accountant, suspects Lin, a client, of money laundering. By warning Lin that he intends making a report to the appropriate authority, Charles is committing an offence.<br><br>Is the statement true or false?',
+        options: ['False', 'True'],
+        correct: 1,
+        explanation: 'True. Alerting a suspect that a suspicious activity report is being made is the criminal offence of "tipping off".'
+      },
+      {
+        id: 'A36', section: 'A', num: 36, marks: 2, type: 'single',
+        prompt: 'Which of the following supports the marketing function by analysing and projecting the costs and revenues of a new product and assessing the overall implications of introducing the product for the organisation?',
+        options: ['Treasury manager', 'Financial controller', 'Management accountant', 'Financial accountant'],
+        correct: 2,
+        explanation: 'The management accountant provides forward-looking cost, revenue, and profitability analyses to support internal functions like marketing.'
+      },
+      {
+        id: 'A37', section: 'A', num: 37, marks: 2, type: 'single',
+        prompt: 'Which of the following is the correct definition of Artificial Intelligence?',
+        options: [
+          'A program within a system designed to independently solve complex problems and make decisions',
+          'A system which collects, processes and analyses information which an organisation can use for decision-making',
+          'The ability of computer applications to perform routine activities and processing of data without the input of a human',
+          'The automation and replication of physical human capabilities by a machine'
+        ],
+        correct: 0,
+        explanation: 'Artificial Intelligence refers to systems designed to emulate human intelligence to independently solve complex problems and make decisions.'
+      },
+      {
+        id: 'A38', section: 'A', num: 38, marks: 1, type: 'single',
+        prompt: 'According to the IESBA (IFAC) code of ethics, professional accountants are obliged to comply with relevant laws and regulations.<br><br>Which fundamental principle provides this guidance?',
+        options: ['Objectivity', 'Integrity', 'Professional behaviour'],
+        correct: 2,
+        explanation: 'The principle of professional behaviour requires accountants to comply with relevant laws and regulations and avoid actions that discredit the profession.'
+      },
+      {
+        id: 'A39', section: 'A', num: 39, marks: 2, type: 'single',
+        prompt: 'Which of the following is an advantage of a matrix structure in an organisation?',
+        options: [
+          'Less difficulty in coordinating work activities',
+          'Precise definition of roles in individual jobs',
+          'Greater flexibility in deployment of skills',
+          'Consistency in decision taking'
+        ],
+        correct: 2,
+        explanation: 'Matrix structures allow staff and specialist skills to be flexibly deployed across multiple projects or product lines.'
+      },
+      {
+        id: 'A40', section: 'A', num: 40, marks: 2, type: 'multi', selectCount: 2,
+        prompt: 'Which <strong>TWO</strong> of the following are examples of connected stakeholders?',
+        options: ['Executive directors', 'Employees', 'Shareholders', 'Lenders'],
+        correct: [2, 3],
+        explanation: 'Shareholders and lenders have a direct financial/contractual link to the company (connected stakeholders). Directors and employees are internal stakeholders.'
+      },
+      {
+        id: 'A41', section: 'A', num: 41, marks: 1, type: 'single',
+        prompt: 'Using the mnemonic SPAMSOAP, which financial control procedure involves an analysis and review of the accounts?',
+        options: ['Arithmetical', 'Organisation', 'Management'],
+        correct: 2,
+        explanation: 'In SPAMSOAP, "M" stands for Management controls, which include reviewing and analysing management accounts and variance reports.'
+      },
+      {
+        id: 'A42', section: 'A', num: 42, marks: 2, type: 'single',
+        prompt: 'Janet is a member of a project group. She is highly knowledgeable and considered by her colleagues to be rather intellectual and strategic in her approach. Janet demonstrates great intuition when dealing with problems sometimes adopting unorthodox but effective methods. However some of the team regard her as detached and uncommunicative, and she can sometimes disregard practical details without explanation.<br><br>According to Belbin\'s team roles theory Janet is an example of which of the following?',
+        options: ['Plant', 'Shaper', 'Monitor-evaluator', 'Resource investigator'],
+        correct: 0,
+        explanation: 'Belbin’s "Plant" is creative, imaginative, and unorthodox, generating original ideas but sometimes appearing detached or ignoring practical details.'
+      },
+      {
+        id: 'A43', section: 'A', num: 43, marks: 2, type: 'single',
+        prompt: 'Which of the following organisations would be best able to adopt a wide span of control in its structure?',
+        options: [
+          'A call centre in which multi-skilled workers are employed to carry out a wide variety of tasks',
+          'A factory in which many workers are employed to carry out homogeneous tasks',
+          'A hospital offering general care, outpatient services and accident and emergency services',
+          'A university offering degree programmes in all arts and science disciplines'
+        ],
+        correct: 1,
+        explanation: 'A wide span of control works best where tasks are routine, standardised, and homogeneous, reducing the need for close individual supervision.'
+      },
+      {
+        id: 'A44', section: 'A', num: 44, marks: 1, type: 'single',
+        prompt: 'Kolb\'s learning cycle comprises active experimentation, experience, observation and reflection and which other element?',
+        options: ['Abstract conceptualisation', 'Assimilation', 'Application', 'Positive reinforcement'],
+        correct: 0,
+        explanation: 'Kolb\'s four stages are: Concrete Experience, Reflective Observation, Abstract Conceptualisation, and Active Experimentation.'
+      },
+      {
+        id: 'A45', section: 'A', num: 45, marks: 1, type: 'single',
+        prompt: 'What type of unemployment arises when there are jobs available, but information on job opportunities is not available to all those who are unemployed?',
+        options: ['Structural', 'Frictional', 'Seasonal'],
+        correct: 1,
+        explanation: 'Frictional unemployment arises from short-term transitions and imperfect information in the labour market while workers move between jobs.'
+      },
+      {
+        id: 'A46', section: 'A', num: 46, marks: 1, type: 'single',
+        prompt: 'Which of the following is a responsibility of a mentor?',
+        options: [
+          'To help others to explore their own problems',
+          'To show a trainee how to perform tasks',
+          'To be a role model for an employee'
+        ],
+        correct: 2,
+        explanation: 'A mentor acts as a long-term advisor, sounding board, and positive role model for an employee\'s career development.'
+      },
+
+      // SECTION B (MTQ 1–6, 4 marks each = 24 marks)
+      {
+        id: 'B1', section: 'B', num: 1, marks: 4, type: 'mtq',
+        title: 'Supply & Demand Diagrams',
+        background: `The following diagrams represent changes in supply and demand conditions. The arrows represent shifts in the supply or demand schedules.${DIAGRAM_SVGS}`,
+        tasks: [
+          {
+            id: 't1', label: 'Task 1 (2 marks)', marks: 2, type: 'matrix',
+            prompt: 'Indicate which diagram represents the following.',
+            columns: ['Diagram A', 'Diagram B', 'Diagram C', 'Diagram D'],
+            rows: [
+              { text: 'A reduction in incomes of purchasers of the good', correct: 2 },
+              { text: 'An increase in the costs of factors of production', correct: 3 },
+              { text: 'The introduction of a new, more efficient production process', correct: 1 },
+              { text: 'An increase in the prices of substitute goods', correct: 0 }
+            ]
+          },
+          {
+            id: 't2', label: 'Task 2 (2 marks)', marks: 2, type: 'multi', selectCount: 2,
+            prompt: 'Indicate which <strong>TWO</strong> of the following statements are correct.',
+            options: [
+              'An illegal or unofficial market for goods is usually a consequence of an artificially imposed minimum price',
+              'If the demand for a product is perfectly elastic, the demand curve is vertical',
+              'The supply curve for a product is the upward sloping section of the average cost curve',
+              'In a perfectly competitive market, the demand curve is horizontal',
+              'In the long run, the supply curve is horizontal',
+              'A change in the price of a product causes a shift along the demand curve'
+            ],
+            correct: [3, 5]
+          }
+        ],
+        explanation: 'Lower incomes shift demand left (C); higher factor costs shift supply left (D); more efficient production shifts supply right (B); higher substitute prices shift demand right (A). In perfect competition, demand is horizontal (perfectly elastic), and price changes cause movements along the existing demand curve.'
+      },
+      {
+        id: 'B2', section: 'B', num: 2, marks: 4, type: 'mtq',
+        title: 'New Co Corporate Governance',
+        background: `New Co will be applying for a listing on its national stock exchange in the near future. The company has until now been family owned, with Karl, its majority shareholder, occupying the role of chairman, chief executive officer and secretary.<br><br>New Co's board of directors understands that it has to segregate certain roles to satisfy recognised standards of corporate governance, particularly those of chairman and chief executive. It also wishes to ensure that the terms of reference of the chairman and the company secretary are clearly defined.`,
+        tasks: [
+          {
+            id: 't1', label: 'Task 1 (3 marks)', marks: 3, type: 'matrix',
+            prompt: 'For each of the following responsibilities, indicate whether they should be performed by the chairman or the company secretary.',
+            columns: ['Chairman', 'Company secretary'],
+            rows: [
+              { text: 'Preparation of the minutes of board meetings', correct: 1 },
+              { text: 'Issuing the formal notice of the annual general meeting to shareholders', correct: 1 },
+              { text: 'Ensuring full contributions are made by directors at board meetings', correct: 0 },
+              { text: 'Resolving procedural issues during board meetings', correct: 1 },
+              { text: 'Deciding the time to be allocated to the discussion of each agenda item at board meetings', correct: 0 },
+              { text: 'Addressing personality clashes between individual directors', correct: 0 }
+            ]
+          },
+          {
+            id: 't2', label: 'Task 2 (1 mark)', marks: 1, type: 'multi', selectCount: 2,
+            prompt: 'Assuming that New Co will appoint an independent, non-executive director as its chairman, and that the company adopts best practices in corporate governance, which <strong>TWO</strong> of the following statements are correct?',
+            options: [
+              'The shareholders are able to dismiss the chairman by resolution at a general meeting',
+              "A substantial proportion of the chairman's remuneration will be made up of performance-related rewards",
+              'The chairman will be engaged by New Co as an employee under a contract of service',
+              'The same individual should not be the chairman and company secretary',
+              'The chairman should attend all standing committees of the company',
+              'The chairman must not hold shares in the company'
+            ],
+            correct: [0, 3]
+          }
+        ],
+        explanation: 'The company secretary handles board administration, minutes, notices, and procedural compliance. The chairman leads boardroom debate, agenda time, and director relations. Shareholders can dismiss directors by resolution, and the roles of chairman and company secretary should be segregated.'
+      },
+      {
+        id: 'B3', section: 'B', num: 3, marks: 4, type: 'mtq',
+        title: 'Kett Co Finance Department',
+        background: `Axel, Bo, Corey and Dagmar work in the finance department of Kett Co.<br><br>
+          <strong>Axel</strong> is responsible for summarising confirmed financial information from the nominal ledger and bringing it together to identify annual totals for revenue, expenditure and capital items in order to present finalised accounting information for circulation to shareholders. All of the figures have been checked for accuracy.<br><br>
+          <strong>Bo</strong> deals with hundreds of items of income and expenditure each day. Her job is to check the accuracy of the figures if there is any doubt about this. One time consuming aspect of her work is to decide how many sundry items are to be categorised for accounting purposes.<br><br>
+          <strong>Corey</strong> is a data input clerk who processes several thousand vouchers each day in order to put them into the accounting system.<br><br>
+          <strong>Dagmar</strong> deals with overdue accounts receivable and has to deal with reports from the sales department, categorising each client according to whether they can or cannot receive credit in the future. In serious cases he must decide whether they should be handed to external debt collection agencies.`,
+        tasks: [
+          {
+            id: 't1', label: 'Task (4 marks)', marks: 4, type: 'matrix',
+            prompt: 'For each of the following individuals identify which function they are performing.',
+            columns: ['Recording financial information', 'Codifying and processing financial information', 'Preparing financial statements'],
+            rows: [
+              { text: 'Axel', correct: 2 },
+              { text: 'Bo', correct: 1 },
+              { text: 'Corey', correct: 0 },
+              { text: 'Dagmar', correct: 1 }
+            ]
+          }
+        ],
+        explanation: 'Axel prepares final financial statements for shareholders. Corey records raw vouchers into the system. Both Bo (categorising/checking sundry items) and Dagmar (analysing/categorising credit clients) codify and process financial information.'
+      },
+      {
+        id: 'B4', section: 'B', num: 4, marks: 4, type: 'mtq',
+        title: 'McGregor & Herzberg Motivation Theories',
+        background: `Managers are classified by McGregor into two main opposing styles based on their attitude and perceptions of the abilities and motivation of their employees.`,
+        tasks: [
+          {
+            id: 't1', label: 'Task 1 (3 marks)', marks: 3, type: 'matrix',
+            prompt: "In relation to McGregor's theory of motivation, indicate whether the following statements are consistent with Theory X or Theory Y views.",
+            columns: ['Theory X', 'Theory Y'],
+            rows: [
+              { text: 'Workers must be forced or bribed in order to deliver the desired level of output', correct: 0 },
+              { text: 'The creativity and ingenuity of workers is inherent', correct: 1 },
+              { text: 'Work provides a valuable social function and enables individuals to grow psychologically', correct: 1 },
+              { text: 'Most individuals go to work only in order to meet their material needs', correct: 0 },
+              { text: 'Self-discipline is more effective than any discipline imposed by others and under the right circumstances may be harnessed by management in a positive manner', correct: 1 },
+              { text: 'Workers are most likely to desist from undesirable behaviour in the workplace when faced with deterrents or punishment', correct: 0 }
+            ]
+          },
+          {
+            id: 't2', label: 'Task 2 (1 mark)', marks: 1, type: 'multi', selectCount: 2,
+            prompt: 'According to Herzberg, which <strong>TWO</strong> of the following are powerful methods of achieving lasting, long-term motivation?',
+            options: ['Fringe benefits', 'Quality of supervision', 'Interesting work', 'Recognition', 'Clean and safe working conditions', 'Annual bonuses'],
+            correct: [2, 3]
+          }
+        ],
+        explanation: 'Theory X assumes employees dislike work and need coercion/material rewards; Theory Y assumes employees are self-motivated and creative. In Herzberg\'s two-factor theory, "Interesting work" and "Recognition" are true motivators, while the others are hygiene factors.'
+      },
+      {
+        id: 'B5', section: 'B', num: 5, marks: 4, type: 'mtq',
+        title: "Anthony's Hierarchy of Information",
+        background: `<strong>Calum</strong> is the training manager for his organisation. He has been instructed to prepare detailed information for consideration by the executive committee setting out how the training needs of the organisation will be met for the forthcoming financial year.<br><br>
+          <strong>Ella</strong> is the manager of sales personnel in a call centre. She has to prepare quantitative information for her team leaders showing the number of calls made by each member of staff, the number of calls that resulted in successful sales, the number of hours worked, and attendance/absence rates.<br><br>
+          <strong>Frida</strong> is the head of human resources in her company. She has to prepare a workforce plan setting out the projected supply and demand for staff at all levels over the next three year period, including her recommended strategy for addressing skills shortages.`,
+        tasks: [
+          {
+            id: 't1', label: 'Task 1 (3 marks)', marks: 3, type: 'matrix',
+            prompt: "Indicate the level of Anthony's hierarchy that corresponds to the information required of each individual.",
+            columns: ['Strategic', 'Tactical', 'Operational'],
+            rows: [
+              { text: 'Calum', correct: 1 },
+              { text: 'Ella', correct: 2 },
+              { text: 'Frida', correct: 0 }
+            ]
+          },
+          {
+            id: 't2', label: 'Task 2 (1 mark)', marks: 1, type: 'single',
+            prompt: 'Indicate which individual will be able to communicate the information required by using only a spreadsheet.',
+            options: ['Calum', 'Ella', 'Frida'],
+            correct: 1
+          }
+        ],
+        explanation: 'Frida\'s 3-year workforce strategy is Strategic. Calum\'s 1-year training plan is Tactical. Ella\'s day-to-day quantitative call centre metrics are Operational and can be communicated purely using a spreadsheet.'
+      },
+      {
+        id: 'B6', section: 'B', num: 6, marks: 4, type: 'mtq',
+        title: 'Organisational Values & Branches of Ethics',
+        background: `<strong>Jonah</strong> is the executive director responsible for branch operations in a large company in the banking sector. The branch managers are all very experienced so he has decided to increase the limits on loan applications they can agree without having to refer them to head office.<br><br>
+          <strong>Kate</strong> has received an expenses claim from Judyta, but one item is not supported by a valid receipt. Judyta explained that this was mislaid. Kate and Judyta do not get on well, but Kate is sure that Judyta is honest, so she allows the claim.<br><br>
+          <strong>Marek\'s</strong> sales team has under performed significantly for several months, and a decision has been taken that 30% of the team must be dismissed. Marek understands that he is partially to blame as he did not give them enough support. In response, he has offered to resign his position.<br><br>
+          <strong>Leila</strong> has been warned by her manager that her performance has not been up to standard. Leila replied that she understood this, but informed her manager that she had problems with some of her colleagues who were deliberately leaving the most difficult tasks for her to do.`,
+        tasks: [
+          {
+            id: 't1', label: 'Task 1 (2 marks)', marks: 2, type: 'matrix',
+            prompt: 'For each individual indicate which organisational value is demonstrated.',
+            columns: ['Accountability', 'Trust', 'Empowerment', 'Openness'],
+            rows: [
+              { text: 'Marek', correct: 0 },
+              { text: 'Leila', correct: 3 },
+              { text: 'Kate', correct: 1 },
+              { text: 'Jonah', correct: 2 }
+            ]
+          },
+          {
+            id: 't2', label: 'Task 2 (2 marks)', marks: 2, type: 'matrix',
+            prompt: 'Indicate which branch of ethics is demonstrated by each of the following statements.',
+            columns: ['Deontological', 'Utilitarian', 'Pluralist', 'Egoist'],
+            rows: [
+              { text: 'The individual takes a decision that is a compromise between the views of dissenting groups, recognising that none will be fully satisfied, but all will accept it.', correct: 2 },
+              { text: 'The individual takes a decision that will not be universally popular, but is consistent with the fundamental principles governing the event.', correct: 0 },
+              { text: 'The individual takes a decision that reflects his or her own particular ethical view, recognising that others may disagree but convinced that it is the right thing to do.', correct: 3 },
+              { text: 'The individual takes a decision based on the view that it will benefit the greatest number of people, even though the interests of minorities may be compromised.', correct: 1 }
+            ]
+          }
+        ],
+        explanation: 'Marek takes responsibility (Accountability), Leila speaks candidly about workplace issues (Openness), Kate relies on Judyta\'s honesty (Trust), and Jonah delegates higher authority (Empowerment). Pluralism seeks compromise, Deontology follows fixed duties/principles, Egoism acts on one\'s own view/interest, and Utilitarianism maximises the greatest good.'
+      }
+    ];
+
+    // =========================================================================
+    // STATE MANAGEMENT
+    // =========================================================================
+    let currentIndex = 0;
+    let answers = {};      // { [qId]: number | number[] | { rowIdx: colIdx } | { [taskId]: ... } }
+    let flagged = new Set();
+    let totalSeconds = 120 * 60;
+    let remainingSeconds = totalSeconds;
+    let timerInterval = null;
+    let isPaused = false;
+    let reviewFilter = 'all';
+
+    // Calculator state
+    let calcExpr = '0';
+    let calcResetNext = false;
+
+    // =========================================================================
+    // NAVIGATION & SCREENS
+    // =========================================================================
+    function showScreen(id) {
+      ['screen-start', 'screen-exam', 'screen-review', 'screen-results'].forEach(s => {
+        document.getElementById(s).classList.add('hidden');
+      });
+      document.getElementById(id).classList.remove('hidden');
+
+      const showChrome = (id === 'screen-exam' || id === 'screen-review');
+      document.getElementById('exam-header').classList.toggle('hidden', id === 'screen-start');
+      document.getElementById('exam-footer').classList.toggle('hidden', id !== 'screen-exam');
+      if (id === 'screen-results') {
+        document.getElementById('timer-container').classList.add('hidden');
+        document.getElementById('flag-btn').classList.add('hidden');
+      } else if (showChrome) {
+        document.getElementById('timer-container').classList.remove('hidden');
+        document.getElementById('flag-btn').classList.remove('hidden');
+      }
+    }
+
+    function startExam() {
+      currentIndex = 0;
+      answers = {};
+      flagged = new Set();
+      remainingSeconds = totalSeconds;
+      isPaused = false;
+      updatePauseUI();
+      showScreen('screen-exam');
+      renderQuestion();
+      startTimer();
+    }
+
+    function retakeExam() {
+      stopTimer();
+      startExam();
+    }
+
+    function startTimer() {
+      stopTimer();
+      updateTimerDisplay();
+      timerInterval = setInterval(() => {
+        if (!isPaused) {
+          remainingSeconds--;
+          updateTimerDisplay();
+          if (remainingSeconds <= 0) {
+            stopTimer();
+            submitExam();
+          }
+        }
+      }, 1000);
+    }
+
+    function stopTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+    }
+
+    function togglePause() {
+      isPaused = !isPaused;
+      updatePauseUI();
+    }
+
+    function updatePauseUI() {
+      const icon = document.getElementById('pause-icon');
+      icon.innerHTML = isPaused
+        ? '<path d="M8 5v14l11-7z"/>'
+        : '<path d="M6 4h4v16H6zm8 0h4v16h-4z"/>';
+    }
+
+    function updateTimerDisplay() {
+      const mins = Math.floor(remainingSeconds / 60);
+      const secs = remainingSeconds % 60;
+      const el = document.getElementById('timer-display');
+      el.textContent = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+      const container = document.getElementById('timer-container');
+      if (remainingSeconds <= 600) {
+        container.classList.add('bg-rose-50', 'border-rose-300', 'timer-warn');
+        el.classList.add('text-rose-700');
+      } else {
+        container.classList.remove('bg-rose-50', 'border-rose-300', 'timer-warn');
+        el.classList.remove('text-rose-700');
+      }
+    }
+
+    function isQuestionAnswered(q) {
+      const ans = answers[q.id];
+      if (ans === undefined || ans === null) return false;
+      if (q.type === 'single') return true;
+      if (q.type === 'multi') return Array.isArray(ans) && ans.length > 0;
+      if (q.type === 'matrix') return Object.keys(ans).length === q.rows.length;
+      if (q.type === 'mtq') {
+        return q.tasks.every(t => {
+          const ta = ans[t.id];
+          if (ta === undefined || ta === null) return false;
+          if (t.type === 'single') return true;
+          if (t.type === 'multi') return Array.isArray(ta) && ta.length > 0;
+          if (t.type === 'matrix') return Object.keys(ta).length === t.rows.length;
+          return false;
+        });
+      }
+      return false;
+    }
+
+    // =========================================================================
+    // RENDER CURRENT QUESTION
+    // =========================================================================
+    function renderQuestion() {
+      const q = QUESTIONS[currentIndex];
+      const container = document.getElementById('question-container');
+
+      // Update header
+      document.getElementById('header-section-badge').textContent = `Section ${q.section}`;
+      document.getElementById('header-question-indicator').textContent =
+        q.section === 'A'
+          ? `Question ${q.num} of 46 (${q.marks} mark${q.marks > 1 ? 's' : ''})`
+          : `MTQ ${q.num} of 6 — ${q.title} (${q.marks} marks)`;
+
+      // Progress bar
+      const pct = ((currentIndex + 1) / QUESTIONS.length) * 100;
+      document.getElementById('progress-bar').style.width = `${pct}%`;
+
+      // Flag button state
+      const isFlagged = flagged.has(q.id);
+      const flagBtn = document.getElementById('flag-btn');
+      const flagIcon = document.getElementById('flag-icon');
+      const flagLabel = document.getElementById('flag-label');
+      if (isFlagged) {
+        flagBtn.className = 'inline-flex items-center gap-1.5 px-2.5 py-2 rounded-lg text-xs font-semibold text-amber-800 bg-amber-100 border border-amber-300 transition';
+        flagIcon.setAttribute('fill', 'currentColor');
+        flagLabel.textContent = 'Flagged';
+      } else {
+        flagBtn.className = 'inline-flex items-center gap-1.5 px-2.5 py-2 rounded-lg text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-amber-50 hover:text-amber-700 border border-slate-200 transition';
+        flagIcon.setAttribute('fill', 'none');
+        flagLabel.textContent = 'Flag';
+      }
+
+      // Prev / Next buttons
+      document.getElementById('prev-btn').disabled = currentIndex === 0;
+      document.getElementById('next-btn-label').textContent =
+        currentIndex === QUESTIONS.length - 1 ? 'Review & Submit' : 'Next';
+
+      // Render content
+      if (q.type === 'mtq') {
+        container.innerHTML = renderMTQ(q);
+      } else {
+        container.innerHTML = `
+          <div class="max-w-3xl">
+            <div class="flex items-center gap-2 mb-4">
+              <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-beha-700 text-white">Section A • Q${q.num}</span>
+              <span class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600 border border-slate-200">${q.marks} mark${q.marks > 1 ? 's' : ''}</span>
+              ${q.type === 'multi' ? `<span class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-purple-50 text-beha-700 border border-beha-200">Select ${q.selectCount}</span>` : ''}
+            </div>
+            <div class="text-base sm:text-[17px] leading-relaxed font-medium text-slate-800 mb-6">${q.prompt}</div>
+            ${renderInputBlock(q, q.id, answers[q.id], null)}
+          </div>
+        `;
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderMTQ(q) {
+      const qAns = answers[q.id] || {};
+      const tasksHtml = q.tasks.map(t => `
+        <div class="p-4 sm:p-5 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-beha-700">${t.label}</span>
+            ${t.type === 'multi' ? `<span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-beha-100 text-beha-800">Select ${t.selectCount}</span>` : ''}
+          </div>
+          <div class="text-sm sm:text-[15px] font-medium text-slate-800">${t.prompt}</div>
+          ${renderInputBlock(t, q.id, qAns[t.id], t.id)}
+        </div>
+      `).join('');
+
+      return `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Left Split Pane: Scenario / Background -->
+          <div class="lg:col-span-6 lg:border-r lg:border-slate-200 lg:pr-6">
+            <div class="flex items-center gap-2 mb-3">
+              <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-beha-700 text-white">Section B • MTQ ${q.num}</span>
+              <span class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600 border border-slate-200">${q.marks} marks</span>
+            </div>
+            <h2 class="text-lg sm:text-xl font-bold text-slate-900 mb-3">${q.title}</h2>
+            <div class="text-sm sm:text-[15px] leading-relaxed text-slate-700">${q.background}</div>
+          </div>
+          <!-- Right Split Pane: Interactive Tasks -->
+          <div class="lg:col-span-6 space-y-4">
+            ${tasksHtml}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderInputBlock(item, qId, currentVal, taskId) {
+      const taskArg = taskId ? `'${taskId}'` : 'null';
+
+      if (item.type === 'single') {
+        return `<div class="space-y-2.5">${item.options.map((opt, idx) => {
+          const checked = currentVal === idx;
+          return `
+            <label onclick="selectSingle('${qId}', ${taskArg}, ${idx})" class="flex items-start gap-3 p-3.5 rounded-xl border-2 cursor-pointer transition ${checked ? 'border-beha-600 bg-beha-50/70' : 'border-slate-200 bg-white hover:border-beha-300 hover:bg-slate-50'}">
+              <input type="radio" class="mt-1 w-4 h-4 accent-beha-700 shrink-0" ${checked ? 'checked' : ''} readonly />
+              <span class="text-sm sm:text-[15px] text-slate-800">${opt}</span>
+            </label>
+          `;
+        }).join('')}</div>`;
+      }
+
+      if (item.type === 'multi') {
+        const selected = Array.isArray(currentVal) ? currentVal : [];
+        return `<div class="space-y-2.5">${item.options.map((opt, idx) => {
+          const checked = selected.includes(idx);
+          return `
+            <label onclick="toggleMulti('${qId}', ${taskArg}, ${idx}, ${item.selectCount})" class="flex items-start gap-3 p-3.5 rounded-xl border-2 cursor-pointer transition ${checked ? 'border-beha-600 bg-beha-50/70' : 'border-slate-200 bg-white hover:border-beha-300 hover:bg-slate-50'}">
+              <input type="checkbox" class="mt-1 w-4 h-4 accent-beha-700 rounded shrink-0" ${checked ? 'checked' : ''} readonly />
+              <span class="text-sm sm:text-[15px] text-slate-800">${opt}</span>
+            </label>
+          `;
+        }).join('')}</div>`;
+      }
+
+      if (item.type === 'matrix') {
+        const valObj = currentVal || {};
+        return `
+          <div class="overflow-x-auto rounded-xl border border-slate-200 bg-white">
+            <table class="w-full text-xs sm:text-sm">
+              <thead class="bg-beha-50 text-beha-900">
+                <tr>
+                  <th class="text-left p-3 font-bold border-b border-slate-200 min-w-[180px]">Statement / Item</th>
+                  ${item.columns.map(col => `<th class="text-center p-3 font-bold border-b border-slate-200 whitespace-nowrap">${col}</th>`).join('')}
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200">
+                ${item.rows.map((row, rIdx) => `
+                  <tr class="hover:bg-slate-50/70">
+                    <td class="p-3 text-slate-800 font-medium">${row.text}</td>
+                    ${item.columns.map((_, cIdx) => {
+                      const checked = valObj[rIdx] === cIdx;
+                      return `
+                        <td class="p-3 text-center">
+                          <button type="button" onclick="selectMatrix('${qId}', ${taskArg}, ${rIdx}, ${cIdx})" class="w-6 h-6 rounded-full border-2 inline-flex items-center justify-center transition ${checked ? 'border-beha-700 bg-beha-700' : 'border-slate-300 bg-white hover:border-beha-400'}">
+                            ${checked ? '<span class="w-2 h-2 rounded-full bg-white"></span>' : ''}
+                          </button>
+                        </td>
+                      `;
+                    }).join('')}
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        `;
+      }
+      return '';
+    }
+
+    // =========================================================================
+    // ANSWER HANDLERS
+    // =========================================================================
+    function selectSingle(qId, taskId, idx) {
+      if (taskId) {
+        if (!answers[qId]) answers[qId] = {};
+        answers[qId][taskId] = idx;
+      } else {
+        answers[qId] = idx;
+      }
+      renderQuestion();
+    }
+
+    function toggleMulti(qId, taskId, idx, maxCount) {
+      let arr;
+      if (taskId) {
+        if (!answers[qId]) answers[qId] = {};
+        if (!Array.isArray(answers[qId][taskId])) answers[qId][taskId] = [];
+        arr = answers[qId][taskId];
+      } else {
+        if (!Array.isArray(answers[qId])) answers[qId] = [];
+        arr = answers[qId];
+      }
+      const pos = arr.indexOf(idx);
+      if (pos >= 0) {
+        arr.splice(pos, 1);
+      } else {
+        if (arr.length >= maxCount) arr.shift();
+        arr.push(idx);
+      }
+      renderQuestion();
+    }
+
+    function selectMatrix(qId, taskId, rIdx, cIdx) {
+      if (taskId) {
+        if (!answers[qId]) answers[qId] = {};
+        if (!answers[qId][taskId]) answers[qId][taskId] = {};
+        answers[qId][taskId][rIdx] = cIdx;
+      } else {
+        if (!answers[qId]) answers[qId] = {};
+        answers[qId][rIdx] = cIdx;
+      }
+      renderQuestion();
+    }
+
+    function toggleFlag() {
+      const q = QUESTIONS[currentIndex];
+      if (flagged.has(q.id)) flagged.delete(q.id);
+      else flagged.add(q.id);
+      renderQuestion();
+    }
+
+    function prevQuestion() {
+      if (currentIndex > 0) {
+        currentIndex--;
+        renderQuestion();
+      }
+    }
+
+    function nextQuestion() {
+      if (currentIndex < QUESTIONS.length - 1) {
+        currentIndex++;
+        renderQuestion();
+      } else {
+        openReviewScreen();
+      }
+    }
+
+    function jumpTo(index) {
+      currentIndex = index;
+      document.getElementById('navigator-modal').classList.add('hidden');
+      showScreen('screen-exam');
+      renderQuestion();
+    }
+
+    // =========================================================================
+    // NAVIGATOR & REVIEW SCREENS
+    // =========================================================================
+    function getGridButtonClass(q, idx) {
+      if (idx === currentIndex) return 'bg-beha-700 text-white border-beha-700 ring-2 ring-beha-200';
+      if (flagged.has(q.id)) return 'bg-amber-100 text-amber-800 border-amber-400';
+      if (isQuestionAnswered(q)) return 'bg-emerald-50 text-emerald-800 border-emerald-400';
+      return 'bg-slate-100 text-slate-600 border-slate-200 hover:bg-slate-200';
+    }
+
+    function toggleNavigatorModal() {
+      const modal = document.getElementById('navigator-modal');
+      const willOpen = modal.classList.contains('hidden');
+      if (willOpen) {
+        document.getElementById('nav-grid-a').innerHTML = QUESTIONS
+          .map((q, i) => q.section === 'A' ? `<button onclick="jumpTo(${i})" class="py-2 rounded-lg border text-xs font-bold transition ${getGridButtonClass(q, i)}">${q.num}</button>` : '').join('');
+        document.getElementById('nav-grid-b').innerHTML = QUESTIONS
+          .map((q, i) => q.section === 'B' ? `<button onclick="jumpTo(${i})" class="py-2 rounded-lg border text-xs font-bold transition ${getGridButtonClass(q, i)}">MTQ ${q.num}</button>` : '').join('');
+      }
+      modal.classList.toggle('hidden');
+    }
+
+    function openReviewScreen() {
+      showScreen('screen-review');
+      let ansCount = 0;
+      QUESTIONS.forEach(q => { if (isQuestionAnswered(q)) ansCount++; });
+      document.getElementById('rev-answered-count').textContent = ansCount;
+      document.getElementById('rev-unanswered-count').textContent = QUESTIONS.length - ansCount;
+      document.getElementById('rev-flagged-count').textContent = flagged.size;
+
+      document.getElementById('review-grid-a').innerHTML = QUESTIONS
+        .map((q, i) => q.section === 'A' ? `<button onclick="jumpTo(${i})" class="py-2 rounded-lg border text-xs font-bold transition ${getGridButtonClass(q, -1)}">${q.num}</button>` : '').join('');
+      document.getElementById('review-grid-b').innerHTML = QUESTIONS
+        .map((q, i) => q.section === 'B' ? `<button onclick="jumpTo(${i})" class="py-2 rounded-lg border text-xs font-bold transition ${getGridButtonClass(q, -1)}">MTQ ${q.num}</button>` : '').join('');
+    }
+
+    function returnToExam() {
+      showScreen('screen-exam');
+      renderQuestion();
+    }
+
+    function openSubmitModal() {
+      const unanswered = QUESTIONS.filter(q => !isQuestionAnswered(q)).length;
+      document.getElementById('submit-modal-msg').textContent = unanswered > 0
+        ? `You have ${unanswered} unanswered question${unanswered > 1 ? 's' : ''}. Are you sure you want to submit and grade your exam now?`
+        : 'All 52 questions have been answered. Submit now to see your official score and full explanations.';
+      document.getElementById('submit-modal').classList.remove('hidden');
+    }
+
+    function closeSubmitModal() {
+      document.getElementById('submit-modal').classList.add('hidden');
+    }
+
+    // =========================================================================
+    // GRADING & RESULTS
+    // =========================================================================
+    function scoreItem(item, val) {
+      if (val === undefined || val === null) return 0;
+      if (item.type === 'single') return val === item.correct ? item.marks : 0;
+      if (item.type === 'multi') {
+        const arr = Array.isArray(val) ? val : [];
+        const match = item.correct.filter(c => arr.includes(c)).length;
+        return match === item.correct.length && arr.length === item.correct.length ? item.marks : 0;
+      }
+      if (item.type === 'matrix') {
+        const obj = val || {};
+        const total = item.rows.length;
+        let correctCount = 0;
+        item.rows.forEach((r, idx) => { if (obj[idx] === r.correct) correctCount++; });
+        if (correctCount === total) return item.marks;
+        return Math.round((correctCount / total) * item.marks * 2) / 2;
+      }
+      return 0;
+    }
+
+    function scoreQuestion(q) {
+      const ans = answers[q.id];
+      if (q.type === 'mtq') {
+        if (!ans) return 0;
+        return q.tasks.reduce((sum, t) => sum + scoreItem(t, ans[t.id]), 0);
+      }
+      return scoreItem(q, ans);
+    }
+
+    function submitExam() {
+      closeSubmitModal();
+      stopTimer();
+
+      let secA = 0, secB = 0;
+      QUESTIONS.forEach(q => {
+        const s = scoreQuestion(q);
+        if (q.section === 'A') secA += s;
+        else secB += s;
+      });
+      const total = Math.round((secA + secB) * 10) / 10;
+      const pct = Math.round(total);
+      const passed = pct >= 50;
+
+      const used = totalSeconds - remainingSeconds;
+      const uMins = Math.floor(used / 60);
+      const uSecs = used % 60;
+
+      document.getElementById('res-score-big').textContent = `${pct}%`;
+      document.getElementById('res-marks-sub').textContent = `${total} / 100 marks`;
+      document.getElementById('res-time-used').textContent = `Time taken: ${uMins}m ${String(uSecs).padStart(2, '0')}s`;
+      document.getElementById('res-verdict-title').textContent = passed ? 'Congratulations — You Passed!' : 'Keep Practising — Below Pass Mark';
+      const badge = document.getElementById('res-badge');
+      badge.textContent = passed ? 'PASS' : 'FAIL';
+      badge.className = passed
+        ? 'px-4 py-2 rounded-xl font-extrabold text-sm uppercase tracking-wider shadow bg-emerald-500 text-white'
+        : 'px-4 py-2 rounded-xl font-extrabold text-sm uppercase tracking-wider shadow bg-rose-500 text-white';
+
+      document.getElementById('res-sec-a').textContent = `${secA} / 76 marks`;
+      document.getElementById('res-sec-a-pct').textContent = `${Math.round((secA / 76) * 100)}%`;
+      document.getElementById('res-sec-b').textContent = `${secB} / 24 marks`;
+      document.getElementById('res-sec-b-pct').textContent = `${Math.round((secB / 24) * 100)}%`;
+
+      reviewFilter = 'all';
+      renderResultsList();
+      showScreen('screen-results');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function setReviewFilter(mode) {
+      reviewFilter = mode;
+      document.getElementById('filter-all-btn').className = mode === 'all'
+        ? 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-beha-700 text-white transition'
+        : 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition';
+      document.getElementById('filter-wrong-btn').className = mode === 'incorrect'
+        ? 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-beha-700 text-white transition'
+        : 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition';
+      renderResultsList();
+    }
+
+    function formatCorrectAnswer(q) {
+      if (q.type === 'single') return q.options[q.correct];
+      if (q.type === 'multi') return q.correct.map(i => q.options[i]).join(' • ');
+      if (q.type === 'matrix') return q.rows.map(r => `${r.text} → <strong>${q.columns[r.correct]}</strong>`).join('<br>');
+      if (q.type === 'mtq') {
+        return q.tasks.map(t => `<div class="mt-1"><span class="font-bold text-slate-700">${t.label}:</span><br>${formatCorrectAnswer(t)}</div>`).join('');
+      }
+      return '';
+    }
+
+    function renderResultsList() {
+      const html = QUESTIONS.map(q => {
+        const s = scoreQuestion(q);
+        const full = s === q.marks;
+        if (reviewFilter === 'incorrect' && full) return '';
+        const pillClass = full
+          ? 'bg-emerald-100 text-emerald-800 border-emerald-300'
+          : (s > 0 ? 'bg-amber-100 text-amber-800 border-amber-300' : 'bg-rose-100 text-rose-800 border-rose-300');
+        return `
+          <div class="bg-white rounded-xl border border-slate-200 p-4 sm:p-5 shadow-xs space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 rounded text-xs font-bold bg-beha-100 text-beha-800">Section ${q.section} • ${q.section === 'A' ? 'Q' + q.num : 'MTQ ' + q.num}</span>
+                ${q.title ? `<span class="text-sm font-bold text-slate-800">${q.title}</span>` : ''}
+              </div>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold border ${pillClass}">${s} / ${q.marks} marks</span>
+            </div>
+            ${q.prompt ? `<div class="text-sm text-slate-800 leading-relaxed">${q.prompt}</div>` : ''}
+            <div class="p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-xs sm:text-sm text-emerald-900">
+              <div class="font-bold text-emerald-800 mb-1">Correct Answer:</div>
+              <div>${formatCorrectAnswer(q)}</div>
+            </div>
+            <div class="p-3 rounded-lg bg-beha-50/70 border border-beha-100 text-xs sm:text-sm text-slate-700">
+              <span class="font-bold text-beha-800">Explanation: </span>${q.explanation}
+            </div>
+          </div>
+        `;
+      }).join('');
+      document.getElementById('results-list').innerHTML = html || '<div class="p-8 text-center text-slate-500 bg-white rounded-xl border border-slate-200">No incorrect questions — flawless score!</div>';
+    }
+
+    // =========================================================================
+    // CBE TOOLS: CALCULATOR & SCRATCHPAD
+    // =========================================================================
+    function toggleCalculator() {
+      document.getElementById('calculator-modal').classList.toggle('hidden');
+    }
+
+    function toggleScratchpad() {
+      document.getElementById('scratchpad-drawer').classList.toggle('hidden');
+    }
+
+    function updateCalcUI() {
+      document.getElementById('calc-display').textContent = calcExpr;
+    }
+
+    function calcNum(n) {
+      if (calcExpr === '0' || calcResetNext) {
+        calcExpr = n === '.' ? '0.' : n;
+        calcResetNext = false;
+      } else {
+        calcExpr += n;
+      }
+      updateCalcUI();
+    }
+
+    function calcOp(op) {
+      calcResetNext = false;
+      calcExpr += ` ${op} `;
+      updateCalcUI();
+    }
+
+    function calcClear() {
+      calcExpr = '0';
+      document.getElementById('calc-history').textContent = '';
+      updateCalcUI();
+    }
+
+    function calcBackspace() {
+      calcExpr = calcExpr.trimEnd().slice(0, -1).trimEnd() || '0';
+      updateCalcUI();
+    }
+
+    function calcEquals() {
+      try {
+        document.getElementById('calc-history').textContent = calcExpr + ' =';
+        const sanitized = calcExpr.replace(/[^0-9+\-*/.() ]/g, '');
+        const res = Function('"use strict";return (' + sanitized + ')')();
+        calcExpr = Number.isFinite(res) ? String(Math.round(res * 1e8) / 1e8) : 'Error';
+        calcResetNext = true;
+      } catch {
+        calcExpr = 'Error';
+        calcResetNext = true;
+      }
+      updateCalcUI();
+    }
+  </script>
+</body>
+</html>
